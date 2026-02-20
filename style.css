@@ -1,0 +1,2437 @@
+/* ==========================================================================
+
+   1. RESET Y MEJORA GLOBAL
+
+   ========================================================================== */
+
+body {
+
+    font-family: 'Montserrat', sans-serif;
+
+    margin: 0;
+
+    /* Color cremita cálido (crema/marfil) */
+
+    background-color: #fdfaf0; 
+
+    color: #2c3e50;
+
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+/* ==========================================================================
+
+   2. HEADER (Identidad Visual)
+
+   ========================================================================== */
+
+/* REEMPLAZAR ESTE BLOQUE EN style.css */
+
+header {
+
+    /* Agregamos una imagen de fondo con superposición oscura para elegancia */
+
+    background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(42, 82, 152, 0.9) 100%), url('https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1000');
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: white;
+
+    padding: 60px 0; /* Un poco más alto */
+
+    text-align: center;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25); /* Sombra para profundidad */
+
+}
+
+
+
+.header-flex {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+
+}
+
+
+
+.main-logo {
+
+    width: 120px;
+
+    height: auto;
+
+    border-radius: 10px;
+
+}
+
+
+
+.header-text {
+
+    text-align: left;
+
+}
+
+
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 2.5rem;
+
+    letter-spacing: 2px;
+
+}
+
+
+
+.tagline {
+
+    color: #d4a017; /* Dorado en lugar de amarillo */
+
+    font-weight: bold;
+
+}
+
+
+
+.info-bar {
+
+    font-size: 0.9rem;
+
+    margin-top: 15px;
+
+    opacity: 0.8;
+
+}
+
+
+
+/* ==========================================================================
+
+   3. NAVEGACIÓN (Diseño de Píldora Flotante - Menos Invasiva)
+
+   ========================================================================== */
+
+.nav-olympo {
+
+    position: sticky;
+
+    top: 15px; /* Despegada del borde superior */
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center; /* Centra la barra */
+
+    pointer-events: none; /* Permite que la barra no bloquee clics fuera de ella */
+
+}
+
+
+
+.nav-olympo .container {
+
+    background: rgba(255, 255, 255, 0.85); /* Blanco traslúcido */
+
+    backdrop-filter: blur(12px); /* Efecto de desenfoque elegante */
+
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 50px; /* Forma de píldora */
+
+    padding: 5px 25px;
+
+    box-shadow: 0 8px 32px rgba(30, 60, 114, 0.15);
+
+    pointer-events: auto; /* Reactiva los clics dentro de la barra */
+
+    width: auto; /* Solo ocupa el espacio necesario */
+
+    max-width: 90%;
+
+}
+
+
+
+.nav-links {
+
+    list-style: none;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px; /* Menos espacio entre enlaces */
+
+    margin: 0;
+
+    padding: 10px 0;
+
+    flex-wrap: wrap;
+
+}
+
+
+
+.nav-links a {
+
+    color: #1e3c72;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 0.75rem; /* Fuente más pequeña y discreta */
+
+    text-transform: uppercase;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+.nav-links a:hover {
+
+    background-color: #ffcc00;
+
+    color: #1e3c72;
+
+}/* ==========================================================================
+
+   3. NAVEGACIÓN (Sleek Design)
+
+   ========================================================================== */
+
+.nav-olympo {
+
+    background-color: #ffffff; /* Ahora es blanca para limpieza */
+
+    border-bottom: 2px solid #e0e0d5;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+}
+
+
+
+.nav-links a {
+
+    color: #1e3c72; /* Azul corporativo */
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    font-size: 0.85rem;
+
+    transition: 0.3s;
+
+    padding: 10px 15px;
+
+    border-radius: 4px;
+
+}
+
+
+
+.nav-links a:hover {
+
+    color: #ffcc00;
+
+    background-color: rgba(30, 60, 114, 0.05); /* Efecto sutil al pasar */
+
+}
+
+/* ==========================================================================
+
+   4. LÓGICA DE PESTAÑAS (Visibilidad)
+
+   ========================================================================== */
+
+.tab-content {
+
+    display: none; /* Todo oculto por defecto */
+
+    padding: 40px 20px;
+
+    background: white;
+
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    animation: fadeIn 0.4s ease;
+
+}
+
+
+
+.tab-content.active {
+
+    display: block; /* Solo se muestra el activo */
+
+}
+
+
+
+@keyframes fadeIn {
+
+    from { opacity: 0; transform: translateY(10px); }
+
+    to { opacity: 1; transform: translateY(0); }
+
+}
+
+
+
+/* ==========================================================================
+
+   • 5. SECCIÓN RECEPCIÓN (Estilo Élite y Serio)
+
+   ========================================================================== */
+
+
+
+/* --- REDISEÑO RECEPCIÓN --- */
+
+
+
+/* Hero con Imagen de Fondo */
+
+.hero-recepcion {
+
+    background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(30, 60, 114, 0.8)), 
+
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200'); /* Imagen de gimnasio/hotel de lujo */
+
+    background-size: cover;
+
+    background-position: center;
+
+    height: 400px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    color: white;
+
+    margin-bottom: 40px;
+
+}
+
+
+
+.hero-title {
+
+    font-size: 3rem;
+
+    font-family: 'Oswald', sans-serif;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+/* Quiénes Somos */
+
+.quienes-somos-container {
+
+    padding: 40px;
+
+    background: #fdfaf0;
+
+    border-left: 5px solid #d4a017;
+
+    margin-bottom: 40px;
+
+    border-radius: 0 15px 15px 0;
+
+}
+
+
+
+.quienes-texto h3 {
+
+    color: #1e3c72;
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.servimos-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    margin-top: 25px;
+
+}
+
+
+
+.servimos-item h4 {
+
+    color: #d4a017;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+/* Misión y Visión Simplificada */
+
+.mv-container-simple {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 40px;
+
+}
+
+
+
+.mv-box {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    border: 1px solid #eee;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+}
+
+
+
+.mv-icon {
+
+    font-size: 2.5rem;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.mv-box h3 {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+/* Barra de Ubicación Final */
+
+.ubicacion-final {
+
+    display: flex;
+
+    justify-content: space-around;
+
+    background: #1e3c72;
+
+    color: white;
+
+    padding: 20px;
+
+    border-radius: 50px;
+
+    font-size: 0.9rem;
+
+}
+
+
+
+.punto-item-final span {
+
+    margin-right: 8px;
+
+}
+
+
+
+@media (max-width: 768px) {
+
+    .servimos-grid, .mv-container-simple { grid-template-columns: 1fr; }
+
+    .ubicacion-final { flex-direction: column; gap: 10px; border-radius: 15px; text-align: center; }
+
+}
+
+/* --- SECCIÓN VALORES --- */
+
+.valores-rediseño {
+
+    margin-top: 60px;
+
+    padding: 20px 0;
+
+}
+
+
+
+.titulo-dorado-sm {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 1.8rem;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.valores-grid-consistente {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 20px;
+
+    margin-top: 30px;
+
+}
+
+
+
+.valor-card {
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    border-top: 4px solid #d4a017; /* Detalle dorado superior */
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+
+    transition: transform 0.3s ease;
+
+}
+
+
+
+.valor-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 20px rgba(30, 60, 114, 0.1);
+
+}
+
+
+
+.valor-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.valor-num {
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 1.2rem;
+
+    color: #e0e0e0; /* Número sutil de fondo */
+
+    font-weight: bold;
+
+}
+
+
+
+.valor-icon {
+
+    font-size: 2rem;
+
+}
+
+
+
+.valor-card h4 {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+    font-size: 1.1rem;
+
+}
+
+
+
+.valor-card p {
+
+    font-size: 0.9rem;
+
+    color: #666;
+
+    line-height: 1.5;
+
+}
+
+
+
+/* Responsividad para móviles */
+
+@media (max-width: 600px) {
+
+    .valores-grid-consistente {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* --- SECCIÓN FEEDBACK Y VALIDACIÓN --- */
+
+.feedback-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    margin-top: 30px;
+
+}
+
+
+
+.feedback-card {
+
+    background: #ffffff;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e0e0e0;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+
+}
+
+
+
+.feedback-card h4 {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+
+.small-text {
+
+    font-size: 0.85rem;
+
+    color: #777;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+.mini-form textarea {
+
+    width: 100%;
+
+    height: 100px;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    resize: none;
+
+    margin-bottom: 15px;
+
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+
+
+/* Botón contorno dorado */
+
+.btn-outline-gold {
+
+    background: transparent;
+
+    color: #1e3c72;
+
+    border: 2px solid #d4a017;
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+
+
+.btn-outline-gold:hover {
+
+    background: #d4a017;
+
+    color: white;
+
+}
+
+
+
+/* Estilos Checklist Validación */
+
+.checklist-valid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.check-item {
+
+    font-size: 0.9rem;
+
+    color: #444;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+}
+
+
+
+.check-item input[type="checkbox"] {
+
+    accent-color: #d4a017;
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+
+
+.validation-card {
+
+    border-left: 5px solid #1e3c72;
+
+}
+
+
+
+@media (max-width: 768px) {
+
+    .feedback-grid { grid-template-columns: 1fr; }
+
+}
+
+/* ==========================================================================
+
+   6. SECCIÓN HABITACIONES (Diseño unificado y profesional)
+
+   ========================================================================== */
+
+
+
+/* • ESTILO PREMIUM DE HABITACIONES • */
+
+
+
+.habitaciones-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 25px;
+
+    padding: 20px;
+
+}
+
+
+
+.habitacion-card {
+
+    background: #ffffff;
+
+    border-radius: 20px; /* Bordes más suaves */
+
+    padding: 30px;
+
+    border: 1px solid #efebe0; /* Borde sutil color hueso */
+
+    box-shadow: 0 10px 30px rgba(30, 60, 114, 0.05); /* Sombra azulada muy fina */
+
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    display: flex;
+
+    flex-direction: column;
+
+    position: relative;
+
+}
+
+
+
+.habitacion-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 20px 40px rgba(212, 160, 23, 0.15);
+
+    border-color: #d4a017;
+
+}
+
+
+
+/* Etiquetas y Títulos */
+
+.badge-elite {
+
+    background: linear-gradient(135deg, #d4a017 0%, #b8860b 100%);
+
+    color: white;
+
+    padding: 5px 15px;
+
+    border-radius: 50px;
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    width: fit-content;
+
+}
+
+
+
+.habitacion-card h3 {
+
+    color: #1e3c72; /* Tu azul bonito */
+
+    font-size: 1.6rem;
+
+    margin: 10px 0;
+
+    font-family: 'Oswald', sans-serif;
+
+}
+
+
+
+.room-desc {
+
+    font-size: 0.95rem;
+
+    color: #5d6d7e;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* Listas de Ventajas */
+
+.feature-group h4 {
+
+    color: #d4a017; /* Dorado */
+
+    font-size: 0.85rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid #fdfaf0;
+
+}
+
+
+
+.feature-group ul {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.feature-group li {
+
+    font-size: 0.9rem;
+
+    margin-bottom: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+
+/* Bloque de Servicios Base (El cuadro azul claro) */
+
+.shared-services {
+
+    background-color: #f4f7fa; /* Azul muy pálido */
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    font-size: 0.8rem;
+
+    line-height: 1.4;
+
+    color: #1e3c72;
+
+    margin-top: auto; /* Lo empuja hacia abajo */
+
+    border: 1px dashed #d1d9e6;
+
+}
+
+
+
+.shared-services strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #1e3c72;
+
+    text-transform: uppercase;
+
+    font-size: 0.75rem;
+
+}
+
+
+
+/* Botón de Acción */
+
+.btn-reserva-dorado {
+
+    background-color: #1e3c72;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    margin-top: 20px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    letter-spacing: 1px;
+
+}
+
+
+
+.btn-reserva-dorado:hover {
+
+    background-color: #d4a017;
+
+    transform: scale(1.02);
+
+}
+
+/* ==========================================================================
+
+   7. SECCIÓN AMENIDADES
+
+   ========================================================================== */
+
+.seccion-header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.grid-amenidades {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+
+.card-amenidad {
+
+    display: flex;
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+    transition: transform 0.3s ease;
+
+}
+
+
+
+.card-amenidad:hover {
+
+    transform: translateX(10px);
+
+}
+
+
+
+.card-amenidad.destacada {
+
+    border-left: 6px solid #ffcc00;
+
+    background: #fffdf5;
+
+}
+
+
+
+.img-container {
+
+    width: 280px;
+
+    min-width: 280px;
+
+}
+
+
+
+.img-container img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+
+.info-amenidad {
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+
+/* ==========================================================================
+
+   8. FORMULARIOS Y TABLAS (Check-in)
+
+   ========================================================================== */
+
+.checkin-container {
+
+    max-width: 800px;
+
+    margin: 0 auto;
+
+}
+
+
+
+.form-group {
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.form-group label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+    color: #1e3c72;
+
+}
+
+
+
+.form-select, .sport-form input, .sport-form textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+}
+
+
+
+.option-box {
+
+    background: #f9f9f9;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin-bottom: 10px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+}
+
+
+
+.nota-bodega {
+
+    background: #fff3cd;
+
+    color: #856404;
+
+    padding: 15px;
+
+    border-radius: 6px;
+
+    font-size: 0.85rem;
+
+    border-left: 5px solid #ffcc00;
+
+}
+
+
+
+.btn-sport {
+
+    background: #1e3c72;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    width: 100%;
+
+}
+
+
+
+/* ==========================================================================
+
+   9. FOOTER Y OTROS
+
+   ========================================================================== */
+
+/* REEMPLAZAR EN SECCIÓN 9 (FOOTER) */
+
+footer {
+
+    text-align: center; /* CENTRADO */
+
+    padding: 40px 20px;
+
+    background: #1a2a3a; /* Mantenemos tus azules bonitos */
+
+    color: white;
+
+    margin-top: 40px;
+
+}
+
+
+
+footer p {
+
+    margin: 5px 0;
+
+}   
+
+/* REEMPLAZAR EN SECCIÓN 9 (FOOTER) */
+
+footer {
+
+    text-align: center; /* CENTRADO */
+
+    padding: 40px 20px;
+
+    background: #1a2a3a; /* Mantenemos tus azules bonitos */
+
+    color: white;
+
+    margin-top: 40px;
+
+}
+
+
+
+footer p {
+
+    margin: 5px 0;
+
+}   
+
+/* ==========================================================================
+
+   10. MEDIA QUERIES (Responsividad)
+
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    .grid-mision-vision {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .card-amenidad {
+
+        flex-direction: column;
+
+    }
+
+
+
+    .img-container {
+
+        width: 100%;
+
+        height: 200px;
+
+    }
+
+
+
+    .header-flex {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+
+    .header-text {
+
+        text-align: center;
+
+    }
+
+}
+
+```css
+
+/* PEGAR AL FINAL DE STYLE.CSS */
+
+
+
+.ubicacion-highlight {
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #d1d9e6; /* Una línea sutil separadora */
+
+    color: #1e3c72;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+.ubicacion-highlight strong {
+
+    color: #d9ad00; /* Color dorado oscuro para el título */
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+/* Corrección de desplazamiento para que la barra no tape el texto */
+
+html {
+
+    scroll-padding-top: 100px; /* Ajusta este número según el alto de tu menú */
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+/* Asegurar que las secciones tengan un ancho y visibilidad correcta */
+
+.tab-content {
+
+    display: none; /* Oculto por defecto */
+
+    width: 100%;
+
+    animation: fadeIn 0.5s ease; /* Efecto suave al aparecer */
+
+}
+
+
+
+.tab-content.active {
+
+    display: block; /* Solo se muestra la activa */
+
+}
+
+
+
+@keyframes fadeIn {
+
+    from { opacity: 0; transform: translateY(10px); }
+
+    to { opacity: 1; transform: translateY(0); }
+
+}
+
+/* Estilos para el Modal de Reserva */
+
+.modal-olympo {
+
+    display: none; 
+
+    position: fixed;
+
+    z-index: 2000;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-color: rgba(30, 60, 114, 0.7);
+
+    backdrop-filter: blur(8px);
+
+    animation: fadeIn 0.3s ease;
+
+}
+
+
+
+.modal-content {
+
+    background-color: #fdfaf0;
+
+    margin: 5% auto;
+
+    padding: 40px;
+
+    border: 2px solid #d4a017;
+
+    width: 80%;
+
+    max-width: 800px;
+
+    border-radius: 20px;
+
+    position: relative;
+
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+
+}
+
+
+
+.close-modal {
+
+    position: absolute;
+
+    right: 25px;
+
+    top: 15px;
+
+    font-size: 35px;
+
+    color: #1e3c72;
+
+    cursor: pointer;/* --- ESTILO PARA CENTRAR ENCABEZADOS --- */
+
+.texto-centrado {
+
+    text-align: center;
+
+    max-width: 800px; /* Evita que el texto sea demasiado ancho y sea difícil de leer */
+
+    margin: 0 auto 40px auto; /* Centra el bloque y da espacio abajo */
+
+}
+
+
+
+.titulo-dorado {
+
+    font-size: 2.5rem;
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+}
+
+
+
+.subtitulo {
+
+    font-size: 1.1rem;
+
+    color: #666;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* Línea decorativa dorada centrada */
+
+.divider-gold-center {
+
+    height: 3px;
+
+    width: 80px;
+
+    background: #d4a017;
+
+    margin: 0 auto; /* Esto centra la línea */
+
+    border-radius: 2px;
+
+}
+
+}
+
+
+
+.modal-header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+}
+
+
+
+@media (max-width: 768px) {
+
+    .form-grid { grid-template-columns: 1fr; }
+
+}/* --- ESTILO PARA CENTRAR ENCABEZADOS --- */
+
+.texto-centrado {
+
+    text-align: center;
+
+    max-width: 800px; /* Evita que el texto sea demasiado ancho y sea difícil de leer */
+
+    margin: 0 auto 40px auto; /* Centra el bloque y da espacio abajo */
+
+}
+
+
+
+.titulo-dorado {
+
+    font-size: 2.5rem;
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+}
+
+
+
+.subtitulo {
+
+    font-size: 1.1rem;
+
+    color: #666;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* Línea decorativa dorada centrada */
+
+.divider-gold-center {
+
+    height: 3px;
+
+    width: 80px;
+
+    background: #d4a017;
+
+    margin: 0 auto; /* Esto centra la línea */
+
+    border-radius: 2px;
+
+}
+
+main.container {
+
+    margin-top: 30px; /* Dale aire entre el menú y el contenido */
+
+    min-height: 80vh; /* Evita que el pie de página suba demasiado */
+
+}/* --- CONTENEDOR MAESTRO --- */
+
+.container {
+
+    max-width: 1200px; /* Ancho ideal para lectura y diseño */
+
+    margin: 0 auto;    /* Centra el bloque en la pantalla */
+
+    padding: 0 20px;   /* Evita que el texto toque los bordes en móviles */
+
+    box-sizing: border-box;
+
+}
+
+
+
+/* --- RESTRICCIÓN PARA TEXTOS LARGOS --- */
+
+/* Esto evita que los párrafos se vuelvan gigantes y difíciles de leer */
+
+.quienes-texto, .seccion-header, .mv-container-simple {
+
+    max-width: 1000px; 
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+
+/* --- AJUSTE DE GRID DE HABITACIONES --- */
+
+.habitaciones-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 350px)); /* Máximo 350px por tarjeta */
+
+    justify-content: center; /* Centra las tarjetas si hay pocas */
+
+    gap: 30px;
+
+}
+
+
+
+/* --- AJUSTE DE HERO (RECIBIMIENTO) --- */
+
+.hero-recepcion {
+
+    max-width: 1100px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    border-radius: 20px; /* Le da un aspecto de "tarjeta premium" en lugar de barra infinita */
+
+}.nav-olympo .container {
+
+    display: flex;
+
+    justify-content: center; /* Centra los botones del menú */
+
+}
+
+
+
+.nav-links {
+
+    display: flex;
+
+    gap: 20px;
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+
+    flex-wrap: wrap; /* Para que en móviles no se salgan */
+
+    justify-content: center;
+
+}.quienes-somos-container, .mv-box, .feedback-card {
+
+    padding: 40px; /* Más espacio interno */
+
+    line-height: 1.6; /* Mejora la distancia entre líneas de texto */
+
+}/* --- REDISEÑO CHECK-IN --- */
+
+.pasos-checkin-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 50px;
+
+    text-align: center;
+
+}
+
+
+
+.paso-num {
+
+    width: 35px;
+
+    height: 35px;
+
+    background: #1e3c72;
+
+    color: #d4a017;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 10px;
+
+    font-weight: bold;
+
+    border: 2px solid #d4a017;
+
+}
+
+
+
+.checkin-portal-card {
+
+    background: white;
+
+    max-width: 800px;
+
+    margin: 0 auto 50px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+    border: 1px solid #eee;
+
+    overflow: hidden;
+
+}
+
+
+
+.portal-header {
+
+    background: #f8f9fa;
+
+    padding: 20px;
+
+    text-align: center;
+
+}
+
+
+
+.status-badge {
+
+    display: inline-block;
+
+    background: #e1f5fe;
+
+    color: #0288d1;
+
+    font-size: 0.7rem;
+
+    padding: 3px 10px;
+
+    border-radius: 20px;
+
+    margin-bottom: 5px;
+
+}
+
+
+
+.sport-form-checkin { padding: 30px; }
+
+
+
+.input-group-checkin {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+}
+
+
+
+.upload-box {
+
+    border: 2px dashed #d4a017;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    background: #fffcf5;
+
+    margin: 15px 0;
+
+    cursor: pointer;
+
+}
+
+
+
+.beneficios-checkin-bar {
+
+    display: flex;
+
+    justify-content: space-around;
+
+    padding: 12px;
+
+    background: #1e3c72;
+
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 0.8rem;
+
+    margin: 20px 0;
+
+}
+
+
+
+.beneficios-checkin-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+}
+
+
+
+.b-item { background: #fdfaf0; padding: 20px; border-radius: 10px; text-align: center; }
+
+
+
+@media (max-width: 768px) {
+
+    .input-group-checkin, .beneficios-checkin-grid { grid-template-columns: 1fr; }
+
+}/* --- SECCIÓN AMENIDADES REDISEÑADA --- */
+
+.amenidades-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+}
+
+
+
+.amenidad-card {
+
+    background: #fff;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+    border: 1px solid #eee;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+
+.amenidad-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+
+.amenidad-img {
+
+    position: relative;
+
+    height: 180px;
+
+}
+
+
+
+.amenidad-img img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+
+.amenidad-tag {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 10px;
+
+    background: rgba(30, 60, 114, 0.9);
+
+    color: #d4a017;
+
+    font-size: 0.7rem;
+
+    padding: 4px 10px;
+
+    border-radius: 4px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+
+.amenidad-info {
+
+    padding: 20px;
+
+}
+
+
+
+.amenidad-info h4 {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    margin-bottom: 10px;
+
+    font-size: 1.2rem;
+
+}
+
+
+
+.amenidad-info p {
+
+    font-size: 0.9rem;
+
+    color: #666;
+
+    line-height: 1.4;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.highlight {
+
+    display: inline-block;
+
+    color: #d4a017;
+
+    font-size: 0.75rem;
+
+    font-weight: bold;
+
+    border-top: 1px solid #eee;
+
+    padding-top: 10px;
+
+    width: 100%;
+
+}.amenidades-grid {
+
+    display: grid;
+
+    /* Esto permite que las tarjetas se acomoden en filas de 3 en pantallas grandes */
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+
+    gap: 25px;
+
+    max-width: 1100px; /* Mantiene el contenido encajonado y elegante */
+
+    margin: 40px auto;
+
+    justify-content: center;
+
+}
+
+/* --- SECCIÓN BENEFICIOS --- */
+
+.beneficios-container {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+
+.beneficio-card-horizontal {
+
+    display: flex;
+
+    align-items: center;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    border: 1px solid #eee;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+.beneficio-card-horizontal:hover {
+
+    border-left: 6px solid #d4a017;
+
+    transform: translateX(10px);
+
+    box-shadow: 0 8px 20px rgba(30, 60, 114, 0.1);
+
+}
+
+
+
+.b-icon-wrap {
+
+    font-size: 2.5rem;
+
+    margin-right: 25px;
+
+    background: #f8f9fa;
+
+    width: 70px;
+
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.b-text h4 {
+
+    color: #1e3c72;
+
+    font-family: 'Oswald', sans-serif;
+
+    font-size: 1.3rem;
+
+    margin-bottom: 8px;
+
+    text-transform: uppercase;
+
+}
+
+
+
+.b-text p {
+
+    font-size: 0.95rem;
+
+    color: #666;
+
+    line-height: 1.5;
+
+}
+
+
+
+/* Banner Final */
+
+.beneficio-footer-banner {
+
+    text-align: center;
+
+    margin-top: 50px;
+
+    padding: 30px;
+
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+
+    color: white;
+
+    border-radius: 15px;
+
+    font-style: italic;
+
+    font-weight: 300;
+
+    font-size: 1.2rem;
+
+}
+
+
+
+@media (max-width: 600px) {
+
+    .beneficio-card-horizontal {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .b-icon-wrap { margin-right: 0; margin-bottom: 15px; }
+
+}/* --- SECCIÓN LEGAL --- */
+
+.legal-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 30px;
+
+    margin-bottom: 40px;
+
+}
+
+
+
+.legal-card {
+
+    background: #fdfdfd;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    border: 1px solid #e0e0e0;
+
+}
+
+
+
+.legal-card.border-gold {
+
+    border-top: 5px solid #d4a017;
+
+}
+
+
+
+.legal-card h4 {
+
+    color: #1e3c72;
+
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #eee;
+
+    padding-bottom: 10px;
+
+}
+
+
+
+.lista-legal {
+
+    list-style: none;
+
+    padding: 0;
+
+}
+
+
+
+.lista-legal li {
+
+    font-size: 0.9rem;
+
+    margin-bottom: 12px;
+
+    color: #444;
+
+    padding-left: 20px;
+
+    position: relative;
+
+}
+
+
+
+.lista-legal li::before {
+
+    content: "•";
+
+    color: #d4a017;
+
+    position: absolute;
+
+    left: 0;
+
+    font-weight: bold;
+
+}
+
+
+
+/* Fundamento Legal Box */
+
+.fundamento-legal-box {
+
+    background: #1e3c72;
+
+    color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    margin-bottom: 50px;
+
+}
+
+
+
+.fundamento-legal-box h4 {
+
+    color: #d4a017;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.leyes-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 20px;
+
+}
+
+
+
+.ley-item {
+
+    background: rgba(255,255,255,0.1);
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    font-size: 0.85rem;
+
+}
+
+
+
+.ley-item strong {
+
+    display: block;
+
+    color: #d4a017;
+
+    margin-bottom: 5px;
+
+}
